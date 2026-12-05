@@ -1,6 +1,12 @@
 import anthropic
 from typing import Iterable
 
+MODEL = "claude-sonnet-5-5"
+
+# Answer right away instead of thinking first, so max_tokens all goes to the reply.
+# Passed via extra_body because the pinned SDK predates this parameter.
+NO_THINKING = {"thinking": {"type": "between_tools"}}
+
 SYSTEM_PROMPT = """You are a knowledgeable and encouraging strength training coach providing real-
 time feedback during workouts.
 
@@ -49,9 +55,9 @@ def get_coach_response(summary_lines: list[str]) -> Iterable[str]:
 
     client = anthropic.Client()
     with client.messages.stream(
-        model="claude-sonnet-4-5-20250929",
-        max_tokens=300,
-        temperature=0.7,
+        model=MODEL,
+        max_tokens=400,
+        extra_body=NO_THINKING,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": prompt}],
     ) as stream:
@@ -140,9 +146,9 @@ def get_trainer_summary(category_data: list[dict]) -> Iterable[str]:
 
     client = anthropic.Client()
     with client.messages.stream(
-        model="claude-sonnet-4-5-20250929",
-        max_tokens=600,
-        temperature=0.7,
+        model=MODEL,
+        max_tokens=800,
+        extra_body=NO_THINKING,
         system=TRAINER_SUMMARY_PROMPT,
         messages=[{"role": "user", "content": prompt}],
     ) as stream:
