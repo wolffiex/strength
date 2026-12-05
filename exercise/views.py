@@ -52,7 +52,7 @@ def index(_):
 
 
 def choose_next_category(request, category: str):
-    exercise_qset = Exercise.objects.filter(category=category)
+    exercise_qset = Exercise.objects.filter(category=category, hidden=False)
 
     exercises = []
     for exercise in exercise_qset:

@@ -14,6 +14,7 @@ class Exercise(models.Model):
     note = models.TextField(blank=True)
     is_sides = models.BooleanField(default=False)
     is_seconds = models.BooleanField(default=False)
+    hidden = models.BooleanField(default=False)
 
     def __str__(self):
         return self.name
